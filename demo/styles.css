@@ -5,6 +5,8 @@
   /* --muted meets WCAG AAA (>=7:1) on --bg. */
   --muted: #4a5159;
   --border: #d3d8df;
+  /* --control-border meets WCAG 1.4.11 (>=3:1) on --bg and --surface. */
+  --control-border: #7a838f;
   --surface: #f5f6f8;
   --surface-2: #e9ecf1;
   --accent: #0a23d6;
@@ -22,6 +24,7 @@
     --fg: #e8ebef;
     --muted: #a7b0bc;
     --border: #2b313b;
+    --control-border: #707a88;
     --surface: #161922;
     --surface-2: #1d212b;
     --accent: #8aa6ff;
@@ -248,7 +251,7 @@ input[type='text'],
 input[type='number'] {
   min-height: var(--target);
   padding: 0.55rem 0.75rem;
-  border: 1px solid var(--border);
+  border: 1px solid var(--control-border);
   border-radius: 10px;
   background: var(--surface);
 }
@@ -298,7 +301,7 @@ fieldset.field legend {
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent-solid);
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 

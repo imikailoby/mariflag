@@ -18,7 +18,8 @@
   }
 
   function currentOffset() {
-    var value = Number(offsetInput.value);
+    // valueAsNumber is NaN for an empty field; Number('') would be 0.
+    var value = offsetInput.valueAsNumber;
     return Number.isFinite(value) && value >= 0 ? value : 16;
   }
 
