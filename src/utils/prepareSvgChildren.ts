@@ -1,5 +1,6 @@
 import type { Orientation } from '../types/config';
 import { extractElementSizes } from './extractElementSizes';
+import { getRootTag } from './getRootTag';
 
 const INITIAL_OFFSET = 0;
 
@@ -19,15 +20,16 @@ export function prepareSvgChildren(elements: string[], orientation: Orientation,
 }
 
 function applyCoordinates(element: string, x: number, y: number): string {
-  return updateCoordinate(updateCoordinate(element, 'y', y), 'x', x);
+  const rootTag = getRootTag(element);
+  return updateCoordinate(updateCoordinate(rootTag, 'y', y), 'x', x) + element.slice(rootTag.length);
 }
 
-function updateCoordinate(element: string, coordinate: 'x' | 'y', value: number): string {
-  const regex = new RegExp(`(<svg[^>]*\\s)${coordinate}="[^"]*"`);
+function updateCoordinate(rootTag: string, coordinate: 'x' | 'y', value: number): string {
+  const regex = new RegExp(`(\\s)${coordinate}="[^"]*"`);
 
-  if (regex.test(element)) {
-    return element.replace(regex, `$1${coordinate}="${value}"`);
+  if (regex.test(rootTag)) {
+    return rootTag.replace(regex, `$1${coordinate}="${value}"`);
   }
 
-  return element.replace(/^<svg/, `<svg ${coordinate}="${value}"`);
+  return rootTag.replace(/^<svg/, `<svg ${coordinate}="${value}"`);
 }

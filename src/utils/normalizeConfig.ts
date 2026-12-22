@@ -3,6 +3,9 @@ import { defaultIcons } from '../constants/defaultIcons';
 import type { Alphabet, MariflagConfig } from '../types/config';
 import { extractElementSizes } from './extractElementSizes';
 
+// Whitespace, XML declaration, comments and doctype that exported SVG files carry before the root tag.
+const PREAMBLE_REGEX = /^(?:\s|<\?[^]*?\?>|<!--[^]*?-->|<!DOCTYPE[^>]*>)*/i;
+
 export function normalizeConfig(
   config?: MariflagConfig,
 ): Omit<Required<MariflagConfig>, 'customIcons'> & { customIcons: Record<Alphabet, string> } {
@@ -26,7 +29,7 @@ function getValidIcons(value?: Partial<Record<Alphabet, string>>): Record<Alphab
 
   return (Object.keys(defaultIcons) as Alphabet[]).reduce(
     (acc, key) => {
-      const icon = value[key];
+      const icon = value[key]?.replace(PREAMBLE_REGEX, '');
       acc[key] = icon && isValidIcon(icon) ? icon : defaultIcons[key];
       return acc;
     },

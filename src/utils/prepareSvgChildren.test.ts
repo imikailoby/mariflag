@@ -55,4 +55,11 @@ describe('prepareSvgChildren()', () => {
       '<svg x="0" y="176" width="24" height="24"/>',
     ]);
   });
+
+  it('positions the root and leaves a nested svg alone', () => {
+    const element = '<svg width="10" height="10"><svg x="3" y="4" width="5" height="5"/></svg>';
+    expect(prepareSvgChildren([element, element], 'horizontal', 16)[1]).toBe(
+      '<svg x="26" y="0" width="10" height="10"><svg x="3" y="4" width="5" height="5"/></svg>',
+    );
+  });
 });

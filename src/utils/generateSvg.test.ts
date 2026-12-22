@@ -48,4 +48,17 @@ describe('generateSvg()', () => {
         '</svg>',
     );
   });
+
+  it.each([
+    ['leading whitespace', '\n  '],
+    ['an XML prolog, doctype and comment', '<?xml version="1.0"?>\n<!DOCTYPE svg>\n<!-- Generator: x -->\n'],
+  ])('positions custom icons that start with %s', (_, prefix) => {
+    const icon = '<svg width="10" height="10"></svg>';
+    expect(generateSvg('AA', { customIcons: { A: prefix + icon } })).toBe(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="36px" height="10px">' +
+        '<svg x="0" y="0" width="10" height="10"></svg>' +
+        '<svg x="26" y="0" width="10" height="10"></svg>' +
+        '</svg>',
+    );
+  });
 });
