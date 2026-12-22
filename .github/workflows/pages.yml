@@ -7,8 +7,6 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 # Allow one concurrent deployment; let an in-progress run finish.
 concurrency:
@@ -18,6 +16,9 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read # configure-pages reads the site settings
     steps:
       - name: Checkout Repo
         uses: actions/checkout@v5
@@ -45,6 +46,9 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write # deploy-pages verifies the deployment source
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
