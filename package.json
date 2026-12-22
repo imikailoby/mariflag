@@ -36,11 +36,12 @@
   "scripts": {
     "build": "tsup",
     "lint": "eslint src/",
+    "typecheck": "tsc --noEmit",
     "test": "jest",
     "test:coverage": "jest --collectCoverage",
     "format": "prettier . --write --log-level warn",
     "demo:bundle": "tsup src/index.ts --format iife --global-name mariflag --out-dir demo/vendor --no-dts",
-    "prepublishOnly": "npm run lint && npm test && npm run build"
+    "prepublishOnly": "npm run typecheck && npm run lint && npm test && npm run build"
   },
   "keywords": [
     "maritime",
