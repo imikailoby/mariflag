@@ -37,6 +37,8 @@ describe('normalizeConfig()', () => {
     it('returns default offset when invalid offset is provided', () => {
       expect(normalizeConfig({ offset: -1 }).offset).toBe(16);
       expect(normalizeConfig({ offset: '1' as unknown as number }).offset).toBe(16);
+      expect(normalizeConfig({ offset: Infinity }).offset).toBe(16);
+      expect(normalizeConfig({ offset: NaN }).offset).toBe(16);
     });
 
     it('returns provided offset', () => {
@@ -64,6 +66,10 @@ describe('normalizeConfig()', () => {
       );
       expect(normalizeConfig({ customIcons: { A: '<svg width="10"></svg>' } }).customIcons.A).toEqual(defaultIcons.A);
       expect(normalizeConfig({ customIcons: { A: '<svg height="10"></svg>' } }).customIcons.A).toEqual(defaultIcons.A);
+    });
+
+    it('replaces non-string icons with default icons', () => {
+      expect(normalizeConfig({ customIcons: { A: 5 as unknown as string } }).customIcons.A).toEqual(defaultIcons.A);
     });
 
     it('returns provided custom icons', () => {

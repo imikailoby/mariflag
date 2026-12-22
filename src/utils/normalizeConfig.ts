@@ -21,7 +21,7 @@ function getValidValue<T>(value: T | undefined, validValues: T[], defaultValue: 
 }
 
 function getValidNumber(value: number | undefined, defaultValue: number): number {
-  return typeof value === 'number' && value >= 0 ? value : defaultValue;
+  return typeof value === 'number' && Number.isFinite(value) && value >= 0 ? value : defaultValue;
 }
 
 function getValidIcons(value?: Partial<Record<Alphabet, string>>): Record<Alphabet, string> {
@@ -29,8 +29,9 @@ function getValidIcons(value?: Partial<Record<Alphabet, string>>): Record<Alphab
 
   return (Object.keys(defaultIcons) as Alphabet[]).reduce(
     (acc, key) => {
-      const icon = value[key]?.replace(PREAMBLE_REGEX, '');
-      acc[key] = icon && isValidIcon(icon) ? icon : defaultIcons[key];
+      const provided: unknown = value[key];
+      const icon = typeof provided === 'string' ? provided.replace(PREAMBLE_REGEX, '') : '';
+      acc[key] = isValidIcon(icon) ? icon : defaultIcons[key];
       return acc;
     },
     {} as Record<Alphabet, string>,
