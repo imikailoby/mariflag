@@ -11,7 +11,7 @@ or [Braille](https://en.wikipedia.org/wiki/Braille), and more.
 
 ![example](https://github.com/user-attachments/assets/20b56f3f-658a-4d05-9ab9-cadfae31677f)
 
-**[▶ Try the live demo](https://imikailoby.github.io/mariflag/)**
+**[▶ Try the live demo](https://imikailoby.com/mariflag/)**
 
 ## Installation
 
